@@ -148,6 +148,11 @@ else
   echo "==> The setup step is skipped. Ensure that the 'clang/', 'gcc64/', and 'gcc32/' folders are complete from the previous build."
 fi
 
+# ===== 🫟 setup telegram env =====
+export CHATID API_BOT
+export BOT_MSG_URL="https://api.telegram.org/bot$API_BOT/sendMessage"
+export BOT_BUILD_URL="https://api.telegram.org/bot$API_BOT/sendDocument"
+
 # ===== ⚡ Speed Optimizations =====
 export XZ_OPT="-T0"
 
@@ -159,7 +164,7 @@ export GCC64_PATH="$KERNEL_DIR/gcc64"
 export GCC32_PATH="$KERNEL_DIR/gcc32"
 
 # ===== 📅 Set BUILD DATE =====
-export BUILD_DATE="\"$(TZ=Asia/Kolkata date '+%b %d %Y')\""
+export BUILD_DATE="\"$(TZ=Asia/Jakarta date '+%b %d %Y')\""
 
 # ===== 🤖 KernelSU Selection =====
 BUILD_KSU=0
@@ -293,26 +298,22 @@ cd "$KERNEL_DIR"
 
 echo "==> Done. Flashable zip is in $KERNEL_DIR/${ZIP_NAME}"
 
-# ===== ☁️ Upload to Gofile (no login/token) =====
-STAGE="upload"
-echo "==> Uploading ${ZIP_NAME} to Gofile..."
+tg_post_msg() {
+        curl -s -X POST "$BOT_MSG_URL" -d chat_id="$2" \
+        -d "parse_mode=html" \
+        -d text="$1"
+}
 
-# Get the best upload server recommended by Gofile
-GOFILE_SERVER="$(curl -s --connect-timeout 15 --max-time 60 https://api.gofile.io/servers | grep -o '"name":"[a-zA-Z0-9]*"' | head -n1 | cut -d'"' -f4)"
+tg_post_build() {
+        #Post MD5Checksum alongwith for easeness
+        MD5CHECK=$(md5sum "$1" | cut -d' ' -f1)
 
-if [ -z "$GOFILE_SERVER" ]; then
-  echo "!! Failed to retrieve Gofile server; upload cancelled."
-else
-  UPLOAD_RESPONSE="$(curl -s --connect-timeout 15 --max-time 1800 -F "file=@${ZIP_NAME}" "https://${GOFILE_SERVER}.gofile.io/uploadFile")"
-  echo "$UPLOAD_RESPONSE"
-
-  DOWNLOAD_PAGE="$(echo "$UPLOAD_RESPONSE" | grep -o '"downloadPage":"[^"]*"' | cut -d'"' -f4 | sed 's/\\\//\//g')"
-
-  if [ -n "$DOWNLOAD_PAGE" ]; then
-    echo "==> Upload successful! Download link: $DOWNLOAD_PAGE"
-  else
-    echo "!! Upload failed or the Gofile response format has changed; check UPLOAD_RESPONSE above."
-  fi
-fi
+        #Show the Checksum alongwith caption
+        curl --progress-bar -F document=@"$1" "$BOT_BUILD_URL" \
+        -F chat_id="$2" \
+        -F "disable_web_page_preview=true" \
+        -F "parse_mode=html" \
+        -F caption="$3 build finished in $(($Diff / 60)) minutes and $(($Diff % 60)) seconds | <b>MD5 Checksum : </b><code>$MD5CHECK</code>"
+}
 
 echo "==> Full build log: $BUILD_LOG"
