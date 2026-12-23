@@ -24,7 +24,7 @@ function compile()
         CROSS_COMPILE="aarch64-linux-gnu-" \
         CROSS_COMPILE_ARM32="arm-linux-gnueabi-" \
         HOSTLDFLAGS="-no-pie" \
-        Image.gz CONFIG_NO_ERROR_ON_MISMATCH=y 2>&1 | tee error.log
+        Image.gz-dtb CONFIG_NO_ERROR_ON_MISMATCH=y 2>&1 | tee error.log
 }
 
 compile
