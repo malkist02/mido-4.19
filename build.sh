@@ -60,7 +60,7 @@ KERNEL_NAME="SleepyKernel"
 # KRNL_REL_TAG=""
 
 DEFCONFIG="vendor/msm8953-perf_defconfig"
-CONFIG="/vendor/mi8953.config"
+CONFIG="/vendor/akari.config"
 KCONF="vendor/ksu.config"
 
 AnyKernel="https://github.com/mido-nxt/Anykernel3.gitl"
