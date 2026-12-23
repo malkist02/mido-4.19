@@ -5,7 +5,7 @@
 set -eE
 
 # ----- Config: adjust these to match your setup -----
-KERNEL_DIR="$(pwd)"          # assumes this script runs from inside the kernel source tree
+# KERNEL_DIR="$(pwd)"          # assumes this script runs from inside the kernel source tree
 
 
 SECONDS=0 # builtin bash timer
