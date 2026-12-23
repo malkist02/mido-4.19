@@ -134,6 +134,8 @@ Start=$(date +"%s")
 if [ "$TOOLCHAIN" == clang  ]; then
 	echo clang
 	make -j$(nproc --all) O=out \
+	                          LLVM=1 \
+							  LLVM_IAS=1 \
                               ARCH=arm64 \
                               AR=llvm-ar \
                               NM=llvm-nm \
