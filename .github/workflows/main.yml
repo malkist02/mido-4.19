@@ -58,7 +58,7 @@ jobs:
         
     - name: Clone Anykernel3
       run: |
-          git clone --depth=1 https://github.com/mido-nxt/Anykernel3 AnyKernel3 
+          git clone --depth=1 https://github.com/mido-nxt/Anykernel3.git AnyKernel3 
           cp out/arch/arm64/boot/Image.gz-dtb AnyKernel3/Image.gz
           cd AnyKernel3
           zip -r "../AnjaniLaurens-BakaSU-mido-${{ env.BUILD_TIME }}.zip" *
