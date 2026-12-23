@@ -47,7 +47,7 @@ jobs:
     - name: 🫟 Clone KernelSU & NoMount
       run: |
          curl -LSs https://raw.githubusercontent.com/maxsteeel/nomount/refs/heads/master/kernel/setup.sh | bash -s master
-         curl -LSs "https://raw.githubusercontent.com/Baka-SU/BakaSU/refs/heads/main/kernel/setup.sh" | bash -s main
+         curl -LSs "https://raw.githubusercontent.com/malkist02/KernelSU/refs/heads/main/kernel/setup.sh" | bash -s main
          
     - name: 🛠️ Compile kernel
       run: |
